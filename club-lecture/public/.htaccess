@@ -1,0 +1,10 @@
+Options -MultiViews
+RewriteEngine On
+
+# Sécurité : bloquer accès aux dossiers sensibles
+RewriteRule ^uploads/documents/ - [F,L]
+
+# Rediriger toutes les requêtes vers index.php sauf fichiers statiques
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
